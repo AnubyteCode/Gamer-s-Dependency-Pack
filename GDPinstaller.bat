@@ -1,8 +1,8 @@
-@echo off
+REM @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0"
 color 0E
-title Gaming Dependency Pack v26.3.0
+title Gaming Dependency Pack v26.11.0
 
 :: Brought to you by AnubyteCode
 
@@ -123,9 +123,9 @@ call :banner
 REM echo Old DX Files (online)...
 REM start "" /min /wait cmd /c dxwebsetup.exe" /Q
 echo Old DX Files...
-start "" /min /wait cmd /c "\".\redist\directx_Jun2010_redist.exe\" /Q /T:\"%TEMP%\""
-start "" /min /wait cmd /c "\"%TEMP%\dxsetup.exe\" /silent"
-
+REM start "" /min /wait cmd /c "".\redist\directx_Jun2010_redist.exe" /Q /T:\"%TEMP%\""
+REM start "" /min /wait cmd /c ""%TEMP%\dxsetup.exe" /silent"
+start "" /min /wait cmd /c "".\redist\dx\dxsetup.exe" /silent"
 
 ::---OpenAL---------------------------------------::
 
@@ -134,88 +134,88 @@ title Installing OpenAL...
 
 call :banner
 echo  OpenAL...
-start "" /min /wait cmd /c "\".\redist\oalinst.exe\" /S"
+start "" /min /wait cmd /c "".\redist\oalinst.exe" /S"
 
 
 ::---VC/.Net--------------------------------------::
 
 :archvcn
 if "%IS_X64%"=="1" (
-	title Installing VC/.Net x86/x64...
+    title Installing VC/.Net x86/x64...
 ) else (
-	title Installing VC/.Net x86...
+    title Installing VC/.Net x86...
 )
 
 :visualc
 call :banner
 echo  VC 2005...
-start "" /min /wait cmd /c "\".\redist\vcredist2005_x86.exe\" /Q /T:\"%TEMP%\""
+start "" /min /wait cmd /c "".\redist\vcredist2005_x86.exe" /Q /T:\"%TEMP%\""
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\vcredist2005_x64.exe\" /Q /T:\"%TEMP%\""
+    start "" /min /wait cmd /c "".\redist\vcredist2005_x64.exe" /Q /T:\"%TEMP%\""
 )
 
 call :banner
 echo  VC 2008...
-start "" /min /wait cmd /c "\".\redist\vcredist2008_x86.exe\" /Q"
+start "" /min /wait cmd /c "".\redist\vcredist2008_x86.exe" /Q"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\vcredist2008_x64.exe\" /Q"
+    start "" /min /wait cmd /c "".\redist\vcredist2008_x64.exe" /Q"
 )
 
 call :banner
 echo  VC 2010...
-start "" /min /wait cmd /c "\".\redist\vcredist2010_x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\vcredist2010_x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\vcredist2010_x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\vcredist2010_x64.exe" /quiet /norestart"
 )
 
 call :banner
 echo  VC 2012...
-start "" /min /wait cmd /c "\".\redist\vcredist2012_x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\vcredist2012_x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\vcredist2012_x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\vcredist2012_x64.exe" /quiet /norestart"
 )
 
 call :banner
 echo  VC 2013...
-start "" /min /wait cmd /c "\".\redist\vcredist2013_x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\vcredist2013_x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\vcredist2013_x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\vcredist2013_x64.exe" /quiet /norestart"
 )
 
 call :banner
 echo  VC v14...
-start "" /min /wait cmd /c "\".\redist\VC_redist_v14.x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\VC_redist_v14.x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\VC_redist_v14.x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\VC_redist_v14.x64.exe" /quiet /norestart"
 )
 
 call :banner
 echo  VC 2015-2022...
-start "" /min /wait cmd /c "\".\redist\vcredist2015_2017_2019_2022_x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\vcredist2015_2017_2019_2022_x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\vcredist2015_2017_2019_2022_x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\vcredist2015_2017_2019_2022_x64.exe" /quiet /norestart"
 )
 
 :dotnet
 call :banner
 echo  .Net 8...
-start "" /min /wait cmd /c "\".\redist\windowsdesktop-runtime-8.0.25-win-x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-8.0.34-win-x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\windowsdesktop-runtime-8.0.25-win-x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-8.0.34-win-x64.exe" /quiet /norestart"
 )
 
 call :banner
 echo  .Net 9...
-start "" /min /wait cmd /c "\".\redist\windowsdesktop-runtime-9.0.14-win-x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-9.0.23-win-x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\windowsdesktop-runtime-9.0.14-win-x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-9.0.23-win-x64.exe" /quiet /norestart"
 )
 
 call :banner
 echo  .Net 10...
-start "" /min /wait cmd /c "\".\redist\windowsdesktop-runtime-10.0.5-win-x86.exe\" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.15-win-x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-	start "" /min /wait cmd /c "\".\redist\windowsdesktop-runtime-10.0.5-win-x64.exe\" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.15-win-x64.exe" /quiet /norestart"
 )
 
 ::---END-OF-INSTALL--------------------------------------::
@@ -229,29 +229,29 @@ goto :exitx
 call :banner
 echo.
 if "%choice%"=="1" (
-	echo Installation completed...
-	echo Restart recommended ASAP...
-	echo.
-	set "choice="
-	timeout /t 5
-	exit /b 1
+    echo Installation completed...
+    echo Restart recommended ASAP...
+    echo.
+    set "choice="
+    timeout /t 5
+    exit /b 1
 )
 if "%choice%"=="2" (
-	echo Installation completed...
-	echo Restarting in 10 seconds...
-	echo.
-	set "choice="
-	timeout /t 10
-	call :reboot
-	exit /b 2
+    echo Installation completed...
+    echo Restarting in 10 seconds...
+    echo.
+    set "choice="
+    timeout /t 10
+    call :reboot
+    exit /b 2
 )
 if "%choice%"=="3" (
-	Installation canceled...
-	echo Nothing has been changed...
-	echo.
-	set "choice="
-	timeout /t 5
-	exit /b 3
+    Installation canceled...
+    echo Nothing has been changed...
+    echo.
+    set "choice="
+    timeout /t 5
+    exit /b 3
 )
 goto:eof
 
@@ -266,5 +266,8 @@ echo.
 goto:eof
 
 :reboot
-shutdown /r /t 1  1>nul 2>nul
+shutdown /r  1>nul 2>nul
 goto:eof
+
+
+exit
