@@ -2,7 +2,7 @@ REM @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0"
 color 0E
-title Gaming Dependency Pack v26.11.0
+title Gaming Dependency Pack v26.11.1
 
 :: Brought to you by AnubyteCode
 
@@ -51,7 +51,7 @@ set "choice="
 call :banner
 echo - Ready to deploy:
 echo    DirectPlay, Dx2010, OpenAL, VCv14
-echo    VC2005-2022, .net8/9/10, EnvVars
+echo    VC2005-2022, .net8/9/10/11, EnvVars
 echo.
 echo -- This may take some time, need reboot.
 choice /T 10 /c:cre /D c /N /M "-- [C]ontinue? With [R]estart? [E]xit now? >"
@@ -216,6 +216,13 @@ echo  .Net 10...
 start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.15-win-x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
     start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.15-win-x64.exe" /quiet /norestart"
+)
+
+call :banner
+echo  .Net 11...
+start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-11.0.0-win-x86.exe" /quiet /norestart"
+if "%IS_X64%"=="1" (
+    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-11.0.0-win-x64.exe" /quiet /norestart"
 )
 
 ::---END-OF-INSTALL--------------------------------------::
