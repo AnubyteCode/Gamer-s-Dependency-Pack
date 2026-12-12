@@ -2,7 +2,7 @@ REM @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0"
 color 0E
-title Gaming Dependency Pack v26.11.1
+title Gaming Dependency Pack v26.12.0
 
 :: Brought to you by AnubyteCode
 
@@ -213,16 +213,16 @@ if "%IS_X64%"=="1" (
 
 call :banner
 echo  .Net 10...
-start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.15-win-x86.exe" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.16-win-x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.15-win-x64.exe" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-10.0.16-win-x64.exe" /quiet /norestart"
 )
 
 call :banner
 echo  .Net 11...
-start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-11.0.0-win-x86.exe" /quiet /norestart"
+start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-11.0.1-win-x86.exe" /quiet /norestart"
 if "%IS_X64%"=="1" (
-    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-11.0.0-win-x64.exe" /quiet /norestart"
+    start "" /min /wait cmd /c "".\redist\windowsdesktop-runtime-11.0.1-win-x64.exe" /quiet /norestart"
 )
 
 ::---END-OF-INSTALL--------------------------------------::
